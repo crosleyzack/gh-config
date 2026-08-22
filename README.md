@@ -1,9 +1,11 @@
 # gh-config
 
-This repository holds default GitHub configuration for the repositories that `crosleyzack` owns.
+This repository holds default GitHub configuration for personal repositories.
+GitHub does not read these files automatically - You must apply each file with the REST API or with the web interface.
 
-GitHub does not read these files automatically.
-You must apply each file with the REST API or with the web interface.
+
+This config is intentionally restrictive to limit everyone but admins.
+Larger group projects with multiple, regular contributors will require a different configuration.
 
 ## Files
 
