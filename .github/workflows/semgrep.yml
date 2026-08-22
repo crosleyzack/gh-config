@@ -1,0 +1,13 @@
+name: semgrep
+on: [pull_request, push, workflow_dispatch]
+jobs:
+  scan:
+    name: semgrep
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: semgrep scan --config auto --error

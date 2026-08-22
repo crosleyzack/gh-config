@@ -1,0 +1,16 @@
+# Keeps the actions in .github/workflows/ current.
+# The templates in dependabot/ are copies to distribute to other repos.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # Waits for newly published versions to age before proposing them.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns:
+          - "*"

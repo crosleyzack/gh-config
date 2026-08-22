@@ -1,0 +1,18 @@
+name: malcontent
+on: [pull_request]
+jobs:
+  scan:
+    name: malcontent
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: chainguard-dev/malcontent-action@053384afe0bb069ba7e2996bd8c0863731406002 # v0.4
+        with:
+          github-token: ${{ github.token }}
+          fail-on-increase: true
+          comment-on-pr: true
